@@ -1,24 +1,84 @@
 import React from 'react';
 import type { CompanyProfile, InvoiceData } from '../types/receipt';
-import { AdSenseBanner } from './AdSenseBanner';
 
 interface InvoicePreviewProps {
   form: InvoiceData;
   company: CompanyProfile;
   qrImage: string | null;
   viewMode: 'mobile' | 'a4';
+  receiptLang?: 'en' | 'km';
   printRef: React.RefObject<HTMLDivElement | null>;
   onUploadQrClick?: () => void;
 }
+
+const LABELS = {
+  en: {
+    promoTagline: 'Professional Event Production & Equipment Rental',
+    promoPriceTag: 'Quality Sound & Lighting Packages',
+    addressFallback: 'Vihear Chen Village, Svay Dangkum, Siem Reap, Cambodia',
+    serviceType: 'Event / Service',
+    date: 'Date',
+    location: 'Venue / Location',
+    paymentMethod: 'Payment Method',
+    colNo: 'No.',
+    colDesc: 'Description',
+    colQty: 'Qty',
+    colPrice: 'Price ($)',
+    colTotal: 'Total ($)',
+    emptyItems: 'No items added yet',
+    uploadQr: 'Upload QR',
+    scanToPay: 'Scan to Pay',
+    noteLabel: 'Note:',
+    summaryTitle: 'Summary',
+    subtotal: 'Subtotal',
+    discount: 'Discount',
+    grandTotal: 'Total',
+    deposit: 'Deposit',
+    balanceDue: 'Balance Due',
+    signDate: (d: string, m: string, y: number) => `Siem Reap, ${d}/${m}/${y}`,
+    signLabel: 'Authorized Signature',
+    footerFallback: '* Thank you for your business! Please review all items and quantities upon delivery.',
+  },
+  km: {
+    promoTagline: 'យើងខ្ញុំមានទទួលរៀបចំដូចជា',
+    promoPriceTag: '✨ តម្លៃសមរម្យ ✨',
+    addressFallback: 'ភូមិវិហារចិន សង្កាត់ស្វាយដង្គំ ស្រុកសៀមរាប ខេត្តសៀមរាប',
+    serviceType: 'ប្រភេទតន្រ្តី / សេវា',
+    date: 'កាលបរិច្ឆេទ',
+    location: 'ទីតាំងប្រគុំ',
+    paymentMethod: 'វិធីសាស្ត្របង់ប្រាក់',
+    colNo: 'ល.រ',
+    colDesc: 'ការពិពណ៌នា / Description',
+    colQty: 'ចំនួន',
+    colPrice: 'តម្លៃ ($)',
+    colTotal: 'សរុប ($)',
+    emptyItems: 'មិនទាន់មានទំនិញ (No items added)',
+    uploadQr: 'ផ្ទុក QR',
+    scanToPay: 'Scan to Pay',
+    noteLabel: 'កំណត់ចំណាំ:',
+    summaryTitle: 'សង្ខេបសរុប',
+    subtotal: 'សរុបរង (Subtotal)',
+    discount: 'បញ្ចុះតម្លៃ (Discount)',
+    grandTotal: 'លុយសរុប (Total)',
+    deposit: 'លុយកក់ (Deposit)',
+    balanceDue: 'លុយត្រូវបង់ (Balance Due)',
+    signDate: (d: string, m: string, y: number) => `សៀមរាប, ថ្ងៃ ${d} ខែ ${m} ឆ្នាំ ${y}`,
+    signLabel: 'ហត្ថលេខា និងឈ្មោះអ្នកទទួល',
+    footerFallback: '* សូមអរគុណ! ព្រោះការទូទាត់ប្រាក់រួចហើយ ទំនិញមិនអាចផ្លាស់ប្ដូរបានទេ។',
+  },
+} as const;
 
 export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
   form,
   company,
   qrImage,
   viewMode,
+  receiptLang = 'en',
   printRef,
   onUploadQrClick,
 }) => {
+  const t = LABELS[receiptLang];
+
   const formatCurrency = (val: number | string | undefined) => {
     if (val === undefined || val === null || val === '') return '-';
     const num = Number(val);
@@ -42,7 +102,9 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
   const day = dayStr ? parseInt(dayStr, 10) : 20;
   const month = monthStr ? parseInt(monthStr, 10) : 8;
   const year = yearStr ? parseInt(yearStr, 10) : 2026;
-  const formattedDateStr = `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
+  const dayPad = String(day).padStart(2, '0');
+  const monthPad = String(month).padStart(2, '0');
+  const formattedDateStr = `${dayPad}/${monthPad}/${year}`;
 
   return (
     <div className={`preview-panel mode-${viewMode}`}>
@@ -63,7 +125,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
               <span className="inv-logo-sub">{company.companyEn || 'NIN LIGHTING SOUND'}</span>
             </div>
             <div className="inv-company-info">
-              <div className="inv-company-kh">{company.companyKh || 'Nin'}</div>
+              <div className="inv-company-kh">{company.companyKh || 'Nin Lighting Sound'}</div>
               <div className="inv-company-en">{company.companyEn || 'NIN LIGHTING SOUND'}</div>
             </div>
           </div>
@@ -76,7 +138,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
         {company.showPromoBanner && (
           <div className="inv-promo-banner">
             <div className="inv-promo-title">{company.promoTitle || 'Nin Lighting Sound'}</div>
-            <div className="inv-promo-tagline">{company.promoTagline || 'យើងខ្ញុំមានទទួលរៀបចំដូចជា'}</div>
+            <div className="inv-promo-tagline">{company.promoTagline || t.promoTagline}</div>
             <div className="inv-promo-services">
               {company.services.map((srv, idx) => (
                 <span key={idx} className="inv-promo-service">
@@ -84,11 +146,10 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
                 </span>
               ))}
             </div>
-            <div className="inv-promo-price">{company.promoPriceTag || '✨ តម្លៃសមរម្យ ✨'}</div>
+            <div className="inv-promo-price">{company.promoPriceTag || t.promoPriceTag}</div>
             <div className="inv-promo-contact">
               <span>📞</span>
               <span className="inv-promo-phone">{company.phone || '011 300 839'}</span>
-              {/* <span>❤️ 🙏 🌺</span> */}
             </div>
           </div>
         )}
@@ -100,7 +161,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
               <span className="contact-icon">📞</span> {company.phone || '011 300 839'}
             </div>
             <div className="inv-contact-address">
-              <span className="contact-icon">📍</span> {company.address || 'ភូមិវិហារចិន សង្កាត់ស្វាយដង្គំ ស្រុកសៀមរាប ខេត្តសៀមរាប'}
+              <span className="contact-icon">📍</span> {company.address || t.addressFallback}
             </div>
             {(company.bankAccount || company.bankName || company.accountName) && (
               <div>
@@ -135,25 +196,25 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
           <div className="inv-info-table">
             {form.businessType && (
               <div className="inv-info-row">
-                <div className="inv-info-cell label-cell">ប្រភេទតន្រ្តី / សេវា</div>
+                <div className="inv-info-cell label-cell">{t.serviceType}</div>
                 <div className="inv-info-cell value-cell">{form.businessType}</div>
               </div>
             )}
             {form.date && (
               <div className="inv-info-row">
-                <div className="inv-info-cell label-cell">កាលបរិច្ឆេទ</div>
+                <div className="inv-info-cell label-cell">{t.date}</div>
                 <div className="inv-info-cell value-cell">{formattedDateStr}</div>
               </div>
             )}
             {form.eventLocation && (
               <div className="inv-info-row">
-                <div className="inv-info-cell label-cell">ទីតាំងប្រគុំ</div>
+                <div className="inv-info-cell label-cell">{t.location}</div>
                 <div className="inv-info-cell value-cell">{form.eventLocation}</div>
               </div>
             )}
             {form.paymentMethod && (
               <div className="inv-info-row">
-                <div className="inv-info-cell label-cell">វិធីសាស្ត្របង់ប្រាក់</div>
+                <div className="inv-info-cell label-cell">{t.paymentMethod}</div>
                 <div className="inv-info-cell value-cell">{form.paymentMethod}</div>
               </div>
             )}
@@ -164,11 +225,11 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
         <table className="inv-items-table">
           <thead>
             <tr>
-              <th className="col-no">ល.រ</th>
-              <th className="col-desc">ការពិពណ៌នា / Description</th>
-              <th className="col-qty">ចំនួន</th>
-              <th className="col-price">តម្លៃ ($)</th>
-              <th className="col-total">សរុប ($)</th>
+              <th className="col-no">{t.colNo}</th>
+              <th className="col-desc">{t.colDesc}</th>
+              <th className="col-qty">{t.colQty}</th>
+              <th className="col-price">{t.colPrice}</th>
+              <th className="col-total">{t.colTotal}</th>
             </tr>
           </thead>
           <tbody>
@@ -176,7 +237,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
               <tr className="empty-row">
                 <td className="col-no">-</td>
                 <td className="col-desc" style={{ color: '#aaa', fontStyle: 'italic' }}>
-                  មិនទាន់មានទំនិញ (No items added)
+                  {t.emptyItems}
                 </td>
                 <td className="col-qty">-</td>
                 <td className="col-price">-</td>
@@ -211,49 +272,47 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
                   title="Upload Bank QR Code"
                 >
                   <div className="simple-qr-upload-prompt-icon">📷</div>
-                  <div className="simple-qr-upload-prompt-text">ផ្ទុក QR</div>
-                  <span className="simple-qr-upload-sub">Scan to Pay</span>
+                  <div className="simple-qr-upload-prompt-text">{t.uploadQr}</div>
+                  <span className="simple-qr-upload-sub">{t.scanToPay}</span>
                 </label>
               )}
             </div>
 
             {form.note && (
               <div className="inv-note">
-                <strong>* កំណត់ចំណាំ:</strong> {form.note}
+                <strong>* {t.noteLabel}</strong> {form.note}
               </div>
             )}
           </div>
 
           <div className="inv-summary">
-            <div className="inv-summary-title">សង្ខេបសរុប</div>
+            <div className="inv-summary-title">{t.summaryTitle}</div>
             <div className="inv-summary-row">
-              <span>សរុបរង (Subtotal)</span>
+              <span>{t.subtotal}</span>
               <span>${formatCurrency(subtotal)}</span>
             </div>
             {discountAmt > 0 && (
               <div className="inv-summary-row discount">
-                <span>បញ្ចុះតម្លៃ (Discount)</span>
+                <span>{t.discount}</span>
                 <span>-${formatCurrency(discountAmt)}</span>
               </div>
             )}
             <div className="inv-summary-row grand">
-              <span>លុយសរុប (Total)</span>
+              <span>{t.grandTotal}</span>
               <span>${formatCurrency(grandTotal)}</span>
             </div>
             <div className="inv-summary-row">
-              <span>លុយកក់ (Deposit)</span>
+              <span>{t.deposit}</span>
               <span>${formatCurrency(depositAmt)}</span>
             </div>
             <div className="inv-summary-row balance-due">
-              <span>លុយត្រូវបង់ (Balance Due)</span>
+              <span>{t.balanceDue}</span>
               <span>${formatCurrency(remainingBalance)}</span>
             </div>
 
             <div className="inv-sign-block">
-              <p>
-                សៀមរាប, ថ្ងៃ {String(day).padStart(2, '0')} ខែ {String(month).padStart(2, '0')} ឆ្នាំ {year}
-              </p>
-              <p className="sign-label">ហត្ថលេខា និងឈ្មោះអ្នកទទួល</p>
+              <p>{t.signDate(dayPad, monthPad, year)}</p>
+              <p className="sign-label">{t.signLabel}</p>
               <div className="sign-line"></div>
             </div>
           </div>
@@ -261,12 +320,9 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
 
         {/* Bottom Guarantee / Notice */}
         <div className="inv-footer-note">
-          {company.footerNotice || '* សូមអរគុណ! ព្រោះការទូទាត់ប្រាក់រួចហើយ ទំនិញមិនអាចផ្លាស់ប្ដូរបានទេ។'}
+          {company.footerNotice || t.footerFallback}
         </div>
       </div>
-
-      {/* Google AdSense Display Unit (safe outside invoice printRef) */}
-      <AdSenseBanner className="preview-adsense" />
     </div>
   );
 };

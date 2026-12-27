@@ -53,7 +53,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
             <span className="modal-icon">⚙️</span>
             <div>
               <h3>Company & Receipt Settings</h3>
-              <p>កែសម្រួលព័ត៌មានអាជីវកម្ម និងក្បាលវិក្កយបត្រ</p>
+              <p>Customize your business details and invoice header</p>
             </div>
           </div>
           <button className="modal-close-btn" onClick={onClose} type="button">
@@ -64,7 +64,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
         <form onSubmit={handleSubmit} className="modal-form">
           <div className="modal-grid-2">
             <div className="form-group">
-              <label>Logo Badge (e.g. VIN, SRM)</label>
+              <label>Logo Badge (e.g. NIN, SRM)</label>
               <input
                 type="text"
                 value={profile.logoBadge}
@@ -73,7 +73,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
               />
             </div>
             <div className="form-group">
-              <label>Phone Number / លេខទូរស័ព្ទ</label>
+              <label>Phone Number</label>
               <input
                 type="text"
                 value={profile.phone}
@@ -83,7 +83,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
           </div>
 
           <div className="form-group">
-            <label>Khmer Company Name / ឈ្មោះអាជីវកម្ម (ភាសាខ្មែរ)</label>
+            <label>Display Business Name</label>
             <input
               type="text"
               value={profile.companyKh}
@@ -92,7 +92,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
           </div>
 
           <div className="form-group">
-            <label>English Company Name / ឈ្មោះជាភាសាអង់គ្លេស</label>
+            <label>Official / Subtitle Name</label>
             <input
               type="text"
               value={profile.companyEn}
@@ -101,7 +101,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
           </div>
 
           <div className="form-group">
-            <label>Address / ទីតាំងអាសយដ្ឋាន</label>
+            <label>Business Address</label>
             <input
               type="text"
               value={profile.address}
@@ -144,9 +144,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
                 checked={profile.showPromoBanner}
                 onChange={(e) => handleChange('showPromoBanner', e.target.checked)}
               />
-              <span className="toggle-text">
-                បង្ហាញផ្ទាំងសេវាកម្ម (Show Promo Banner Header)
-              </span>
+              <span className="toggle-text">Show Promo Banner Header</span>
             </label>
           </div>
 
@@ -162,13 +160,13 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
               </div>
 
               <div className="form-group">
-                <label>Services Tags / ស្លាកសេវាកម្ម</label>
+                <label>Service Tags</label>
                 <div className="services-tag-input">
                   <input
                     type="text"
                     value={serviceInput}
                     onChange={(e) => setServiceInput(e.target.value)}
-                    placeholder="បញ្ចូលសេវា រួចចុច Add (ឧទាហរណ៍: 🎧 ឌឺជេ)..."
+                    placeholder="Enter a service and click Add (e.g., Stage Lighting)..."
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -202,7 +200,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
           )}
 
           <div className="form-group">
-            <label>Footer Notice / កំណត់សម្គាល់ផ្នែកខាងក្រោម</label>
+            <label>Footer Notice</label>
             <input
               type="text"
               value={profile.footerNotice}
@@ -215,7 +213,7 @@ export const CompanySettingsModal: React.FC<CompanySettingsModalProps> = ({
               Cancel
             </button>
             <button type="submit" className="btn-primary">
-              💾 រក្សាទុក (Save Changes)
+              💾 Save Changes
             </button>
           </div>
         </form>

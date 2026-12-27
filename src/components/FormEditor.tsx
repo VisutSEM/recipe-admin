@@ -1,7 +1,6 @@
 import React from 'react';
 import type { CompanyProfile, InvoiceData, InvoiceItem } from '../types/receipt';
 import { commonItemsSuggestions } from '../constants/presets';
-import { AdSenseBanner } from './AdSenseBanner';
 
 interface FormEditorProps {
   form: InvoiceData;
@@ -140,7 +139,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
 
       {/* Invoice Details */}
       <section className="form-section">
-        <h3 className="section-title">📋 ព័ត៌មានវិក្កយបត្រ (Invoice Details)</h3>
+        <h3 className="section-title">📋 Invoice Details</h3>
         <div className="form-grid-2">
           <div className="form-group">
             <label>Invoice No</label>
@@ -152,7 +151,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
             />
           </div>
           <div className="form-group">
-            <label>កាលបរិច្ឆេទ (Date)</label>
+            <label>Invoice Date</label>
             <input
               type="date"
               value={form.date}
@@ -164,18 +163,18 @@ export const FormEditor: React.FC<FormEditorProps> = ({
 
       {/* Customer Information */}
       <section className="form-section">
-        <h3 className="section-title">👤 ព័ត៌មានអតិថិជន (Customer Info)</h3>
+        <h3 className="section-title">👤 Customer Information</h3>
         <div className="form-group">
-          <label>Customer Name / ឈ្មោះអតិថិជន</label>
+          <label>Customer Name</label>
           <input
             type="text"
             value={form.customerName}
             onChange={(e) => handleChange('customerName', e.target.value)}
-            placeholder="ឈ្មោះអតិថិជន..."
+            placeholder="Enter customer name..."
           />
         </div>
         <div className="form-group">
-          <label>Phone Number / លេខទូរស័ព្ទ</label>
+          <label>Phone Number</label>
           <input
             type="text"
             value={form.phoneNumber}
@@ -184,32 +183,32 @@ export const FormEditor: React.FC<FormEditorProps> = ({
           />
         </div>
         <div className="form-group">
-          <label>ប្រភេទតន្រ្តី / សេវាកម្ម (Business Type)</label>
+          <label>Event / Service Type</label>
           <input
             type="text"
             value={form.businessType}
             onChange={(e) => handleChange('businessType', e.target.value)}
-            placeholder="ពិធីមង្គលការ, ភោជនីយដ្ឋាន..."
+            placeholder="Wedding, Concert, Corporate Event..."
           />
         </div>
         <div className="form-group">
-          <label>ទីតាំងប្រគុំ (Venue / Location)</label>
+          <label>Venue / Location</label>
           <input
             type="text"
             value={form.eventLocation}
             onChange={(e) => handleChange('eventLocation', e.target.value)}
-            placeholder="ភូមិ, ឃុំ, ស្រុក, ខេត្ត..."
+            placeholder="Enter venue or street address..."
           />
         </div>
         <div className="form-group">
-          <label>វិធីសាស្ត្របង់ប្រាក់ (Payment Method)</label>
+          <label>Payment Method</label>
           <select
             value={form.paymentMethod}
             onChange={(e) => handleChange('paymentMethod', e.target.value)}
           >
-            <option value="">-- ជ្រើសរើស --</option>
-            <option value="សាច់ប្រាក់">សាច់ប្រាក់ (Cash)</option>
-            <option value="បណ្តោល(Credit)">បណ្តោល (Credit)</option>
+            <option value="">-- Select Method --</option>
+            <option value="Cash">Cash</option>
+            <option value="Credit / Balance">Credit / Balance</option>
             <option value="ABA Transfer">ABA Transfer</option>
             <option value="ACLEDA Transfer">ACLEDA Transfer</option>
             <option value="Wing Transfer">Wing Transfer</option>
@@ -221,7 +220,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
       {/* Bank Account Details */}
       <section className="form-section">
         <div className="section-title-row">
-          <h3 className="section-title">🏦 គណនីបង់ប្រាក់ (Bank Payment Details)</h3>
+          <h3 className="section-title">🏦 Bank Payment Details</h3>
         </div>
         <div className="quick-chips" style={{ marginBottom: '10px' }}>
           <button
@@ -247,7 +246,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
         </div>
         <div className="form-grid-2">
           <div className="form-group">
-            <label>ធនាគារ (Bank Name)</label>
+            <label>Bank Name</label>
             <input
               type="text"
               value={company.bankName}
@@ -256,7 +255,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
             />
           </div>
           <div className="form-group">
-            <label>លេខគណនី (Account No)</label>
+            <label>Account No</label>
             <input
               type="text"
               value={company.bankAccount}
@@ -266,12 +265,12 @@ export const FormEditor: React.FC<FormEditorProps> = ({
           </div>
         </div>
         <div className="form-group">
-          <label>ឈ្មោះម្ចាស់គណនី (Account Name - ស្រេចចិត្ត/Optional)</label>
+          <label>Account Name (Optional)</label>
           <input
             type="text"
             value={company.accountName}
             onChange={(e) => handleCompanyChange('accountName', e.target.value)}
-            placeholder="ទុកទំនេរ បើមិនត្រូវការ (e.g. VANN VIN)"
+            placeholder="Leave blank if not needed"
           />
         </div>
       </section>
@@ -279,13 +278,13 @@ export const FormEditor: React.FC<FormEditorProps> = ({
       {/* Items Section */}
       <section className="form-section">
         <div className="section-title-row">
-          <h3 className="section-title">📦 បញ្ជីទំនិញ / Services</h3>
-          <span className="items-count-badge">{form.items.length} មុខ</span>
+          <h3 className="section-title">📦 Line Items & Services</h3>
+          <span className="items-count-badge">{form.items.length} items</span>
         </div>
 
         {/* Quick Add Suggestions */}
         <div className="quick-suggestions-block">
-          <span className="quick-label">⚡ បន្ថែមរហ័ស:</span>
+          <span className="quick-label">⚡ Quick Add:</span>
           <div className="quick-chips">
             {commonItemsSuggestions.slice(0, 4).map((item, idx) => (
               <button
@@ -301,10 +300,10 @@ export const FormEditor: React.FC<FormEditorProps> = ({
         </div>
 
         <div className="items-header-row">
-          <span>ការពិពណ៌នា</span>
-          <span>ចំនួន</span>
-          <span>តម្លៃ ($)</span>
-          <span>សរុប ($)</span>
+          <span>Description</span>
+          <span>Qty</span>
+          <span>Price ($)</span>
+          <span>Total ($)</span>
           <span></span>
         </div>
 
@@ -317,7 +316,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
                 onChange={(e) =>
                   handleItemChange(idx, 'description', e.target.value)
                 }
-                placeholder="ឈ្មោះទំនិញ ឬសេវា..."
+                placeholder="Item or service description..."
                 className="item-desc"
               />
               <input
@@ -359,16 +358,16 @@ export const FormEditor: React.FC<FormEditorProps> = ({
         </div>
 
         <button type="button" className="add-item-btn" onClick={addItem}>
-          + បន្ថែមទំនិញ (Add Item)
+          + Add Line Item
         </button>
       </section>
 
       {/* Totals & Notes */}
       <section className="form-section">
-        <h3 className="section-title">💰 សង្ខេបសរុប (Summary & Payments)</h3>
+        <h3 className="section-title">💰 Summary & Payments</h3>
         <div className="form-grid-2">
           <div className="form-group">
-            <label>ការបញ្ចុះតម្លៃ / Discount ($)</label>
+            <label>Discount ($)</label>
             <input
               type="number"
               value={form.discount}
@@ -379,7 +378,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
             />
           </div>
           <div className="form-group">
-            <label>លុយកក់ / Deposit ($)</label>
+            <label>Deposit ($)</label>
             <input
               type="number"
               value={form.deposit}
@@ -394,35 +393,35 @@ export const FormEditor: React.FC<FormEditorProps> = ({
         {/* Live Calculation Card */}
         <div className="calc-summary-card">
           <div className="calc-row">
-            <span>សរុបរង (Subtotal):</span>
+            <span>Subtotal:</span>
             <span className="calc-val">${subtotal.toFixed(2)}</span>
           </div>
           {discountAmt > 0 && (
             <div className="calc-row discount-row">
-              <span>បញ្ចុះតម្លៃ (Discount):</span>
+              <span>Discount:</span>
               <span className="calc-val">-${discountAmt.toFixed(2)}</span>
             </div>
           )}
           <div className="calc-row grand-row">
-            <span>លុយសរុប (Grand Total):</span>
+            <span>Grand Total:</span>
             <span className="calc-val grand">${grandTotal.toFixed(2)}</span>
           </div>
           <div className="calc-row deposit-row">
-            <span>លុយកក់ (Deposit):</span>
+            <span>Deposit Paid:</span>
             <span className="calc-val">${depositAmt.toFixed(2)}</span>
           </div>
           <div className="calc-row due-row">
-            <span>នៅខ្វះ (Balance Due):</span>
+            <span>Balance Due:</span>
             <span className="calc-val due">${remainingBalance.toFixed(2)}</span>
           </div>
         </div>
 
         <div className="form-group">
-          <label>កំណត់ចំណាំ / Note</label>
+          <label>Additional Notes</label>
           <textarea
             value={form.note}
             onChange={(e) => handleChange('note', e.target.value)}
-            placeholder="កំណត់ចំណាំបន្ថែម (វេលារៀបចំ, ទីតាំង, លក្ខខណ្ឌ)..."
+            placeholder="Setup time, venue notes, or payment terms..."
             rows={3}
           />
         </div>
@@ -430,24 +429,24 @@ export const FormEditor: React.FC<FormEditorProps> = ({
 
       {/* KHQR Code Section */}
       <section className="form-section">
-        <h3 className="section-title">📱 KHQR / Bank QR Code</h3>
+        <h3 className="section-title">📱 Payment QR Code</h3>
         <div className="qr-upload-area">
           {qrImage ? (
             <div className="qr-preview-wrap">
-              <img src={qrImage} alt="KHQR Preview" className="qr-preview-thumb" />
+              <img src={qrImage} alt="Payment QR Preview" className="qr-preview-thumb" />
               <button
                 type="button"
                 className="qr-remove-btn"
                 onClick={() => setQrImage(null)}
               >
-                ✕ លុបចោល QR (Remove)
+                ✕ Remove QR
               </button>
             </div>
           ) : (
             <label className="qr-upload-label" htmlFor="qr-upload-input">
               <div className="qr-upload-icon">📷</div>
-              <div className="qr-upload-text">ចុចដើម្បីផ្ទុក QR Code (Upload KHQR)</div>
-              <div className="qr-upload-hint">គាំទ្ររូបភាព PNG, JPG</div>
+              <div className="qr-upload-text">Click to Upload Payment QR Code</div>
+              <div className="qr-upload-hint">Supports PNG and JPG images</div>
             </label>
           )}
           <input
@@ -459,9 +458,6 @@ export const FormEditor: React.FC<FormEditorProps> = ({
           />
         </div>
       </section>
-
-      {/* AdSense Unit in Editor Panel */}
-      <AdSenseBanner className="sidebar-adsense" format="auto" />
 
       {/* Sticky Bottom Actions */}
       <div className="action-buttons no-print">
@@ -478,7 +474,7 @@ export const FormEditor: React.FC<FormEditorProps> = ({
           onClick={onSaveImage}
           disabled={isSavingImage}
         >
-          {isSavingImage ? '⏳ កំពុងទាញយក...' : '🖼️ ទាញយករូបភាព (JPG)'}
+          {isSavingImage ? '⏳ Exporting...' : '🖼️ Save as Image (JPG)'}
         </button>
       </div>
     </aside>

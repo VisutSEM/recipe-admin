@@ -3,6 +3,8 @@ import React from 'react';
 interface HeaderProps {
   viewMode: 'mobile' | 'a4';
   setViewMode: (mode: 'mobile' | 'a4') => void;
+  receiptLang: 'en' | 'km';
+  setReceiptLang: (lang: 'en' | 'km') => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onPrint: () => void;
@@ -16,6 +18,8 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   viewMode,
   setViewMode,
+  receiptLang,
+  setReceiptLang,
   theme,
   onToggleTheme,
   onPrint,
@@ -34,13 +38,13 @@ export const Header: React.FC<HeaderProps> = ({
         <div>
           <h1 className="topbar-title">Receipt & Invoice Studio</h1>
           <p className="topbar-subtitle">
-            កម្មវិធីបង្កើត និងបោះពុម្ពវិក្កយបត្រ (Khmer & English)
+            Free Receipt & Invoice Generator for Event & Audio-Visual Businesses
           </p>
         </div>
       </div>
 
       <div className="topbar-center">
-        <div className="view-mode-toggle" role="tablist">
+        <div className="view-mode-toggle" role="tablist" aria-label="Document layout">
           <button
             type="button"
             className={`view-btn ${viewMode === 'mobile' ? 'active' : ''}`}
@@ -61,6 +65,25 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="topbar-right">
+        <div className="view-mode-toggle" role="group" aria-label="Receipt template language">
+          <button
+            type="button"
+            className={`view-btn ${receiptLang === 'en' ? 'active' : ''}`}
+            onClick={() => setReceiptLang('en')}
+            title="Use English labels on the receipt"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            className={`view-btn ${receiptLang === 'km' ? 'active' : ''}`}
+            onClick={() => setReceiptLang('km')}
+            title="Use Khmer labels on the receipt"
+          >
+            KM
+          </button>
+        </div>
+
         <button
           type="button"
           className="topbar-btn secondary"
@@ -91,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
           type="button"
           className={`theme-toggle-btn ${theme}`}
           onClick={onToggleTheme}
-          title={theme === 'dark' ? 'ប្តូរទៅ Light Mode (Switch to Light)' : 'ប្តូរទៅ Dark Mode (Switch to Dark)'}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           aria-label={`Current theme is ${theme}. Click to switch theme`}
           role="switch"
           aria-checked={theme === 'dark'}

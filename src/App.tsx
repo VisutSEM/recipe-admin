@@ -6,6 +6,7 @@ import { Header } from './components/Header';
 import { FormEditor } from './components/FormEditor';
 import { InvoicePreview } from './components/InvoicePreview';
 import { CompanySettingsModal } from './components/CompanySettingsModal';
+import { PublisherContent } from './components/PublisherContent';
 import './App.css';
 
 export default function App() {
@@ -80,6 +81,7 @@ export default function App() {
   });
 
   const [viewMode, setViewMode] = useState<'mobile' | 'a4'>('mobile');
+  const [receiptLang, setReceiptLang] = useState<'en' | 'km'>('en');
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isSavingImage, setIsSavingImage] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -140,7 +142,7 @@ export default function App() {
     if (!printRef.current) return;
     try {
       setIsSavingImage(true);
-      showToast('កំពុងដំណើរការបង្កើតរូបភាព (Generating high-res image)...');
+      showToast('Generating high-resolution JPG image...');
 
       const canvas = await html2canvas(printRef.current, {
         scale: 2.5,
@@ -158,10 +160,10 @@ export default function App() {
       link.click();
       document.body.removeChild(link);
 
-      showToast('✅ បានទាញយករូបភាពដោយជោគជ័យ! (Image Saved)');
+      showToast('✅ Image saved successfully!');
     } catch (err) {
       console.error('Error saving image:', err);
-      showToast('⚠️ មានបញ្ហាក្នុងការទាញយករូបភាព');
+      showToast('⚠️ Unable to export image. Please try again.');
     } finally {
       setIsSavingImage(false);
     }
@@ -170,11 +172,11 @@ export default function App() {
   const handleLoadSample = () => {
     setForm(initialInvoiceData);
     setCompany(defaultCompany);
-    showToast('✨ បានបញ្ចូលទិន្នន័យគំរូរួចរាល់! (Sample loaded)');
+    showToast('✨ Sample invoice data loaded!');
   };
 
   const handleClear = () => {
-    if (window.confirm('តើអ្នកពិតជាចង់សម្អាតព័ត៌មានទាំងអស់មែនទេ? (Clear all fields?)')) {
+    if (window.confirm('Clear all invoice fields and reset to a blank form?')) {
       setForm({
         invoiceNo: String(Math.floor(100 + Math.random() * 900)),
         date: new Date().toISOString().split('T')[0],
@@ -198,7 +200,7 @@ export default function App() {
         currency: 'USD',
         exchangeRate: 4100,
       });
-      showToast('🧹 បានសម្អាតទិន្នន័យរួចរាល់ (Form cleared)');
+      showToast('🧹 Form cleared');
     }
   };
 
@@ -207,8 +209,8 @@ export default function App() {
       const next = prev === 'dark' ? 'light' : 'dark';
       showToast(
         next === 'light'
-          ? '☀️ បានប្តូរទៅ Light Mode (Switched to Light)'
-          : '🌙 បានប្តូរទៅ Dark Mode (Switched to Dark)'
+          ? '☀️ Switched to Light Mode'
+          : '🌙 Switched to Dark Mode'
       );
       return next;
     });
@@ -227,6 +229,8 @@ export default function App() {
       <Header
         viewMode={viewMode}
         setViewMode={setViewMode}
+        receiptLang={receiptLang}
+        setReceiptLang={setReceiptLang}
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onPrint={handlePrint}
@@ -257,6 +261,7 @@ export default function App() {
           company={company}
           qrImage={qrImage}
           viewMode={viewMode}
+          receiptLang={receiptLang}
           printRef={printRef}
           onUploadQrClick={() => {
             const input = document.getElementById('qr-upload-input');
@@ -265,6 +270,9 @@ export default function App() {
         />
       </main>
 
+      {/* Editorial Publisher Content, FAQ & Legal */}
+      <PublisherContent />
+
       {/* Store Settings Modal */}
       <CompanySettingsModal
         isOpen={isSettingsOpen}
@@ -272,7 +280,7 @@ export default function App() {
         company={company}
         onSave={(updated) => {
           setCompany(updated);
-          showToast('💾 បានរក្សាទុកការកំណត់ហាងរួចរាល់! (Settings saved)');
+          showToast('💾 Company settings saved!');
         }}
       />
     </div>
